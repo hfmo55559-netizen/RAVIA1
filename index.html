@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAVIA</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,Tahoma,sans-serif;
+background:#070b18;
+color:#fff
+}
+button,input,textarea{font:inherit}
+
+.app{
+max-width:1300px;
+margin:auto;
+padding:15px
+}
+
+header{
+height:65px;
+display:flex;
+align-items:center;
+gap:15px;
+background:#0d1428;
+border:1px solid #202b49;
+border-radius:18px;
+padding:10px 18px;
+position:sticky;
+top:10px;
+z-index:10
+}
+
+.logo{
+width:42px;
+height:42px;
+border-radius:13px;
+display:grid;
+place-items:center;
+font-weight:bold;
+font-size:22px;
+background:linear-gradient(135deg,#7656ff,#00dfff)
+}
+
+.brand{
+font-size:25px;
+font-weight:900;
+letter-spacing:5px
+}
+
+.search{
+flex:1;
+background:#080e20;
+border:1px solid #263250;
+color:white;
+padding:11px 15px;
+border-radius:13px;
+outline:none
+}
+
+.layout{
+display:grid;
+grid-template-columns:220px 1fr 270px;
+gap:15px;
+margin-top:15px
+}
+
+.card{
+background:#0d1428;
+border:1px solid #202b49;
+border-radius:18px;
+padding:15px;
+box-shadow:0 10px 35px #0005
+}
+
+.sidebar{
+height:max-content;
+position:sticky;
+top:90px
+}
+
+.nav{
+display:grid;
+gap:7px;
+margin-top:15px
+}
+
+.nav button{
+border:0;
+background:transparent;
+color:#cbd3e8;
+padding:13px;
+border-radius:12px;
+text-align:right;
+cursor:pointer
+}
+
+.nav button:hover,
+.nav button.active{
+background:#222d50;
+color:white
+}
+
+.profile{
+display:flex;
+gap:10px;
+align-items:center
+}
+
+.avatar{
+width:48px;
+height:48px;
+border-radius:50%;
+display:grid;
+place-items:center;
+font-weight:bold;
+background:linear-gradient(135deg,#293c75,#00aeca);
+border:2px solid #7656ff
+}
+
+.composer{
+margin-bottom:15px
+}
+
+textarea{
+width:100%;
+height:90px;
+resize:none;
+background:#080e20;
+border:1px solid #263250;
+color:white;
+border-radius:13px;
+padding:12px;
+margin-top:12px;
+outline:none
+}
+
+.btn{
+border:0;
+background:linear-gradient(90deg,#7656ff,#587cff);
+color:white;
+padding:10px 17px;
+border-radius:11px;
+font-weight:bold;
+cursor:pointer
+}
+
+.btn:hover{opacity:.85}
+
+.post{
+margin-bottom:15px
+}
+
+.postHead{
+display:flex;
+align-items:center;
+gap:10px
+}
+
+.postHead small,
+.muted{
+color:#8d99b7;
+font-size:12px
+}
+
+.postText{
+line-height:1.8;
+font-size:16px;
+white-space:pre-wrap
+}
+
+.postImage{
+height:260px;
+border-radius:15px;
+display:grid;
+place-items:center;
+font-size:70px;
+background:linear-gradient(135deg,#172e55,#315e72,#10182e);
+margin:10px 0
+}
+
+.stats{
+display:flex;
+justify-content:space-between;
+color:#8d99b7;
+padding:10px 0;
+border-bottom:1px solid #202b49
+}
+
+.postActions{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:5px;
+margin-top:6px
+}
+
+.postActions button{
+border:0;
+background:transparent;
+color:#ccd4e8;
+padding:10px;
+border-radius:10px;
+cursor:pointer
+}
+
+.postActions button:hover{
+background:#18223d
+}
+
+.commentBox{
+display:flex;
+gap:7px;
+margin-top:10px
+}
+
+.commentBox input{
+flex:1;
+background:#080e20;
+border:1px solid #263250;
+color:white;
+border-radius:10px;
+padding:9px
+}
+
+.comment{
+border-top:1px solid #1b2641;
+padding:8px 0;
+margin-top:5px
+}
+
+.suggest{
+display:flex;
+align-items:center;
+gap:9px;
+padding:9px 0
+}
+
+.suggest button{
+margin-right:auto
+}
+
+.login{
+min-height:100vh;
+display:grid;
+place-items:center;
+padding:20px
+}
+
+.loginBox{
+width:min(430px,100%);
+padding:25px;
+background:#0d1428;
+border:1px solid #202b49;
+border-radius:20px
+}
+
+.loginBox input{
+width:100%;
+padding:12px;
+margin:6px 0;
+background:#080e20;
+border:1px solid #263250;
+border-radius:11px;
+color:white
+}
+
+.loginBox button{
+width:100%;
+margin-top:8px
+}
+
+.hidden{display:none}
+
+#toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+color:#111;
+padding:12px 20px;
+border-radius:12px;
+display:none;
+z-index:100
+}
+
+@media(max-width:950px){
+.layout{
+grid-template-columns:190px 1fr
+}
+.right{
+display:none
+}
+}
+
+@media(max-width:650px){
+.app{padding:7px}
+
+header{
+top:0
+}
+
+.brand{
+font-size:19px
+}
+
+.search{
+display:none
+}
+
+.layout{
+display:block
+}
+
+.sidebar{
+position:static;
+margin-bottom:10px
+}
+
+.nav{
+display:flex;
+overflow:auto
+}
+
+.nav button{
+white-space:nowrap
+}
+
+.postImage{
+height:210px
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div id="login" class="login">
+
+<div class="loginBox">
+
+<div style="text-align:center">
+
+<div class="logo" style="margin:auto">
+R
+</div>
+
+<h1 style="letter-spacing:6px">
+RAVIA
+</h1>
+
+<p class="muted">
+Connect. Share. Belong.
+</p>
+
+</div>
+
+<input id="name" placeholder="اسمك">
+
+<input id="email" placeholder="البريد الإلكتروني">
+
+<input id="password" type="password" placeholder="كلمة المرور">
+
+<button class="btn" onclick="enterRavia()">
+دخول إلى RAVIA
+</button>
+
+</div>
+
+</div>
+
+
+<!-- APP -->
+
+<div id="app" class="app hidden">
+
+<header>
+
+<div class="logo">
+R
+</div>
+
+<div class="brand">
+RAVIA
+</div>
+
+<input
+id="search"
+class="search"
+placeholder="ابحث في RAVIA..."
+oninput="searchPosts()"
+>
+
+<button class="btn" onclick="logout()">
+خروج
+</button>
+
+</header>
+
+
+<div class="layout">
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar card">
+
+<div class="profile">
+
+<div id="myAvatar" class="avatar">
+م
+</div>
+
+<div>
+
+<b id="myName">
+محمد عادل السيد
+</b>
+
+<div id="myUsername" class="muted">
+@ravia_user
+</div>
+
+</div>
+
+</div>
+
+
+<nav class="nav">
+
+<button class="active"
+onclick="page('الرئيسية',this)">
+⌂ الرئيسية
+</button>
+
+<button onclick="page('استكشف',this)">
+◉ استكشف
+</button>
+
+<button onclick="page('الأصدقاء',this)">
+♧ الأصدقاء
+</button>
+
+<button onclick="page('المجموعات',this)">
+♧ المجموعات
+</button>
+
+<button onclick="page('الرسائل',this)">
+✉ الرسائل
+</button>
+
+<button onclick="page('الإشعارات',this)">
+♢ الإشعارات
+</button>
+
+<button onclick="page('البروفايل',this)">
+◉ البروفايل
+</button>
+
+</nav>
+
+</aside>
+
+
+<!-- FEED -->
+
+<main>
+
+<div class="composer card">
+
+<div class="profile">
+
+<div id="composerAvatar" class="avatar">
+م
+</div>
+
+<b>
+بم تفكر؟
+</b>
+
+</div>
+
+<textarea
+id="postInput"
+placeholder="اكتب منشورك هنا..."
+maxlength="5000">
+</textarea>
+
+<div style="text-align:left">
+
+<button class="btn" onclick="createPost()">
+🚀 نشر المنشور
+</button>
+
+</div>
+
+</div>
+
+
+<div id="feed"></div>
+
+</main>
+
+
+<!-- RIGHT -->
+
+<aside class="right">
+
+<div class="card">
+
+<h3>
+اقتراحات أصدقاء
+</h3>
+
+<div class="suggest">
+
+<div class="avatar">
+س
+</div>
+
+<div>
+<b>سارة علي</b>
+<div class="muted">
+12 صديق مشترك
+</div>
+</div>
+
+<button class="btn"
+onclick="toast('تم إرسال طلب الصداقة')">
++
+</button>
+
+</div>
+
+
+<div class="suggest">
+
+<div class="avatar">
+أ
+</div>
+
+<div>
+<b>أحمد طارق</b>
+<div class="muted">
+8 أصدقاء مشتركون
+</div>
+</div>
+
+<button class="btn"
+onclick="toast('تم إرسال طلب الصداقة')">
++
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card" style="margin-top:15px">
+
+<h3>
+RAVIA
+</h3>
+
+<p class="muted">
+منصة اجتماعية جديدة تركّز على السرعة والخصوصية والمجتمع.
+</p>
+
+<b>
+Version 1.0
+</b>
+
+</div>
+
+</aside>
+
+</div>
+
+</div>
+
+
+<div id="toast"></div>
+
+
+<script>
+
+let user=
+JSON.parse(localStorage.getItem("ravia_user"))
+||
+null;
+
+let posts=
+JSON.parse(localStorage.getItem("ravia_posts"))
+||
+[
+{
+id:1,
+name:"سارة علي",
+text:"الطبيعة دائمًا تعطينا لحظة هدوء جميلة 🌿",
+emoji:"🏔️",
+likes:1240,
+comments:[
+"صورة رائعة ❤️",
+"جميل جدًا"
+]
+},
+{
+id:2,
+name:"أحمد طارق",
+text:"أجمل وقت هو وقت الغروب ✨",
+emoji:"🌅",
+likes:842,
+comments:[
+"منظر تحفة"
+]
+}
+];
+
+
+function save(){
+
+localStorage.setItem(
+"ravia_posts",
+JSON.stringify(posts)
+);
+
+}
+
+
+function enterRavia(){
+
+let name=
+document
+.getElementById("name")
+.value
+.trim();
+
+let email=
+document
+.getElementById("email")
+.value
+.trim();
+
+if(!name || !email){
+
+toast("اكتب الاسم والبريد الإلكتروني");
+
+return;
+}
+
+user={
+name:name,
+email:email,
+username:name
+.toLowerCase()
+.replace(/\s+/g,"_")
+};
+
+localStorage.setItem(
+"ravia_user",
+JSON.stringify(user)
+);
+
+start();
+
+}
+
+
+function start(){
+
+if(!user)return;
+
+document
+.getElementById("login")
+.classList.add("hidden");
+
+document
+.getElementById("app")
+.classList.remove("hidden");
+
+document
+.getElementById("myName")
+.textContent=user.name;
+
+document
+.getElementById("myUsername")
+.textContent="@"+user.username;
+
+let letter=user.name[0];
+
+document
+.getElementById("myAvatar")
+.textContent=letter;
+
+document
+.getElementById("composerAvatar")
+.textContent=letter;
+
+render(posts);
+
+}
+
+
+function logout(){
+
+localStorage.removeItem("ravia_user");
+
+location.reload();
+
+}
+
+
+function createPost(){
+
+let input=
+document.getElementById("postInput");
+
+let text=
+input.value.trim();
+
+if(!text){
+
+toast("اكتب منشورًا أولًا");
+
+return;
+}
+
+posts.unshift({
+
+id:Date.now(),
+
+name:user.name,
+
+text:text,
+
+emoji:"✨",
+
+likes:0,
+
+comments:[]
+
+});
+
+save();
+
+input.value="";
+
+render(posts);
+
+toast("تم نشر المنشور 🚀");
+
+}
+
+
+function render(list){
+
+let feed=
+document.getElementById("feed");
+
+feed.innerHTML="";
+
+list.forEach(post=>{
+
+let article=
+document.createElement("article");
+
+article.className="post card";
+
+article.innerHTML=`
+
+<div class="postHead">
+
+<div class="avatar">
+${escapeHtml(post.name[0])}
+</div>
+
+<div>
+
+<b>
+${escapeHtml(post.name)}
+</b>
+
+<div class="meta">
+منذ قليل · 🌐
+</div>
+
+</div>
+
+</div>
+
+<div class="postText">
+${escapeHtml(post.text)}
+</div>
+
+<div class="postImage">
+${post.emoji}
+</div>
+
+<div class="stats">
+
+<span>
+❤️ ${post.likes}
+</span>
+
+<span>
+${post.comments.length} تعليق
+</span>
+
+</div>
+
+<div class="postActions">
+
+<button onclick="like(${post.id})">
+❤️ إعجاب
+</button>
+
+<button onclick="focusComment(${post.id})">
+💬 تعليق
+</button>
+
+<button onclick="sharePost()">
+↗ مشاركة
+</button>
+
+</div>
+
+<div class="commentBox">
+
+<input
+id="comment-${post.id}"
+placeholder="اكتب تعليقًا..."
+>
+
+<button
+class="btn"
+onclick="comment(${post.id})">
+إرسال
+</button>
+
+</div>
+
+<div>
+
+${post.comments.map(c=>`
+
+<div class="comment">
+<b>مستخدم</b>
+<br>
+${escapeHtml(c)}
+</div>
+
+`).join("")}
+
+</div>
+
+`;
+
+feed.appendChild(article);
+
+});
+
+}
+
+
+function like(id){
+
+let post=
+posts.find(p=>p.id===id);
+
+if(!post)return;
+
+post.likes++;
+
+save();
+
+render(posts);
+
+}
+
+
+function comment(id){
+
+let input=
+document.getElementById(
+"comment-"+id
+);
+
+let text=
+input.value.trim();
+
+if(!text)return;
+
+let post=
+posts.find(p=>p.id===id);
+
+post.comments.push(text);
+
+save();
+
+render(posts);
+
+toast("تم إضافة التعليق");
+
+}
+
+
+function focusComment(id){
+
+let input=
+document.getElementById(
+"comment-"+id
+);
+
+if(input)input.focus();
+
+}
+
+
+function sharePost(){
+
+navigator.clipboard
+?.writeText(location.href);
+
+toast("تم نسخ رابط المنشور");
+
+}
+
+
+function searchPosts(){
+
+let q=
+document
+.getElementById("search")
+.value
+.toLowerCase()
+.trim();
+
+let result=
+posts.filter(p=>
+p.text
+.toLowerCase()
+.includes(q)
+||
+p.name
+.toLowerCase()
+.includes(q)
+);
+
+render(result);
+
+}
+
+
+function page(name,button){
+
+document
+.querySelectorAll(".nav button")
+.forEach(b=>
+b.classList.remove("active")
+);
+
+button.classList.add("active");
+
+toast(
+"صفحة "+name+" — قيد التطوير"
+);
+
+}
+
+
+function toast(text){
+
+let t=
+document.getElementById("toast");
+
+t.textContent=text;
+
+t.style.display="block";
+
+setTimeout(
+()=>t.style.display="none",
+1800
+);
+
+}
+
+
+function escapeHtml(text){
+
+return String(text)
+.replace(/[&<>"']/g,function(c){
+
+return {
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+
+}[c];
+
+});
+
+}
+
+
+start();
+
+</script>
+
+</body>
+</html>
